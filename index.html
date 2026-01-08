@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>MotoPulse Wear</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3721/3721619.png" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap');
+      
+      :root {
+        --color-bg: #000000;
+        --color-accent: #FF8A00;
+        --color-danger: #FF3B30;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--color-bg);
+        color: #fff;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        width: 100vw;
+        /* Evita el scrolling y rebotes en el reloj */
+        position: fixed;
+      }
+
+      /* Contenedor circular simulando el hardware del reloj */
+      .watch-face {
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        background-color: var(--color-bg);
+        position: relative;
+        overflow: hidden;
+        /* Eliminamos bordes decorativos para el modo producción en reloj */
+      }
+
+      @media (max-width: 400px) {
+        .watch-face {
+          width: 100vw;
+          height: 100vw;
+          border-radius: 50%; /* Asegura que el contenido respete la máscara circular */
+        }
+      }
+
+      .safe-zone {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        padding: 14%; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .fade-fast { animation: fadeIn 0.2s ease-out; }
+      @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+      .btn-circle {
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.1s active;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn-circle:active { transform: scale(0.92); }
+
+      ::-webkit-scrollbar { display: none; }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.3",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Registro del Service Worker para funcionamiento Offline en Wear OS
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').then(reg => {
+            console.log('MotoPulse: SW Registered', reg);
+          }).catch(err => {
+            console.log('MotoPulse: SW Failed', err);
+          });
+        });
+      }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

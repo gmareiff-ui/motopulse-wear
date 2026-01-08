@@ -1,0 +1,7 @@
+{
+  "name": "MotoPulse Wear Companion",
+  "description": "A companion dashboard for the MotoPulse Wear OS application, designed for motorcyclists to manage haptic navigation, emergency protocols, and AI-driven safety reports.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
